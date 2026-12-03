@@ -10,28 +10,13 @@ void count_spaces() {
     (void)spaces;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 extern "C" int still_prism();
-extern "C" void cedar_ember();
-extern "C" void hidden_summit();
-extern "C" void subtle_thicket();
-extern "C" void sable_boulder();
+extern "C" void hidden_spruce();
+extern "C" void noble_delta();
 
 int main() {
     count_spaces();
-    greatest_divisor();
-    cedar_ember();
-    hidden_summit();
-    subtle_thicket();
-    sable_boulder();
+    hidden_spruce();
+    noble_delta();
     return still_prism();
 }
