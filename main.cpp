@@ -10,24 +10,17 @@ void count_spaces() {
     (void)spaces;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 extern "C" int still_prism();
-extern "C" void calm_willow();
-extern "C" void cobalt_meadow();
+extern "C" void placid_prism();
+extern "C" void vivid_compass();
+extern "C" void cobalt_ember();
+extern "C" void bright_orbit();
 
 int main() {
     count_spaces();
-    greatest_divisor();
-    calm_willow();
-    cobalt_meadow();
+    placid_prism();
+    vivid_compass();
+    cobalt_ember();
+    bright_orbit();
     return still_prism();
 }
