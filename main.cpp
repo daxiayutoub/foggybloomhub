@@ -39,6 +39,30 @@ void sorted_set_union() {
     (void)union_size;
 }
 
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
+void remove_adjacent_duplicate_chars() {
+    std::string s = "abbaca";
+    std::string stack;
+    for (char c : s) {
+        if (!stack.empty() && stack.back() == c) stack.pop_back();
+        else stack.push_back(c);
+    }
+    std::size_t removed = s.size() - stack.size();
+    (void)removed;
+    (void)stack;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -49,23 +73,11 @@ int main() {
     compute_perpendicular_vector();
     shuffle_string_by_indices();
     sorted_set_union();
+    compute_schroder_number();
+    remove_adjacent_duplicate_chars();
     placid_prism();
     vivid_compass();
     cobalt_ember();
     bright_orbit();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
-    return still_prism();
     return still_prism();
 }
