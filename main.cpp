@@ -63,6 +63,40 @@ void compute_schroder_number() {
     (void)s[static_cast<std::size_t>(n)];
 }
 
+void rotate_image_layers_clockwise() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}, {11, 12, 13, 14, 15}, {16, 17, 18, 19, 20}, {21, 22, 23, 24, 25}};
+    int n = static_cast<int>(m.size());
+    for (int layer = 0; layer < n / 2; ++layer) {
+        int first = layer, last = n - 1 - layer;
+        for (int i = first; i < last; ++i) {
+            int offset = i - first;
+            int top = m[first][i];
+            m[first][i] = m[last - offset][first];
+            m[last - offset][first] = m[last][last - offset];
+            m[last][last - offset] = m[i][last];
+            m[i][last] = top;
+        }
+    }
+    int result = m[0][0] + m[0][4] * 2 + m[4][0] * 3 + m[4][4] * 4 + m[2][2];
+    (void)result;
+}
+
+void next_smaller_element_stack() {
+    std::vector<int> arr = {4, 8, 5, 2, 25, 7, 1, 9};
+    std::vector<int> next(arr.size(), -1);
+    std::vector<std::size_t> stack;
+    for (std::size_t i = 0; i < arr.size(); ++i) {
+        while (!stack.empty() && arr[stack.back()] > arr[i]) {
+            next[stack.back()] = arr[i];
+            stack.pop_back();
+        }
+        stack.push_back(i);
+    }
+    int resolved = 0;
+    for (int x : next) if (x != -1) ++resolved;
+    (void)resolved;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -75,6 +109,8 @@ int main() {
     remove_adjacent_duplicate_chars();
     shuffle_string_by_indices();
     compute_schroder_number();
+    rotate_image_layers_clockwise();
+    next_smaller_element_stack();
     placid_prism();
     vivid_compass();
     cobalt_ember();
