@@ -11,18 +11,6 @@ void compute_perpendicular_vector() {
     (void)result;
 }
 
-void shuffle_string_by_indices() {
-    std::string s = "codeleet";
-    std::vector<int> indices = {4, 5, 6, 7, 0, 2, 1, 3};
-    std::string restored(s.size(), '?');
-    for (std::size_t i = 0; i < s.size() && i < indices.size(); ++i) {
-        int target = indices[i];
-        if (target >= 0 && static_cast<std::size_t>(target) < restored.size())
-            restored[static_cast<std::size_t>(target)] = s[i];
-    }
-    (void)restored;
-}
-
 void sorted_set_union() {
     int a[6] = {1, 3, 5, 7, 9, 11};
     int b[5] = {2, 3, 6, 9, 12};
@@ -37,18 +25,6 @@ void sorted_set_union() {
     while (j < 5) result.push_back(b[j++]);
     int union_size = static_cast<int>(result.size());
     (void)union_size;
-}
-
-void compute_schroder_number() {
-    int n = 12;
-    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
-    s[0] = 1;
-    s[1] = 2;
-    for (int k = 2; k <= n; ++k) {
-        long long kk = k;
-        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
-    }
-    (void)s[static_cast<std::size_t>(n)];
 }
 
 void remove_adjacent_duplicate_chars() {
@@ -71,9 +47,7 @@ extern "C" void bright_orbit();
 
 int main() {
     compute_perpendicular_vector();
-    shuffle_string_by_indices();
     sorted_set_union();
-    compute_schroder_number();
     remove_adjacent_duplicate_chars();
     placid_prism();
     vivid_compass();
