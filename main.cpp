@@ -39,30 +39,6 @@ void remove_adjacent_duplicate_chars() {
     (void)stack;
 }
 
-void shuffle_string_by_indices() {
-    std::string s = "codeleet";
-    std::vector<int> indices = {4, 5, 6, 7, 0, 2, 1, 3};
-    std::string restored(s.size(), '?');
-    for (std::size_t i = 0; i < s.size() && i < indices.size(); ++i) {
-        int target = indices[i];
-        if (target >= 0 && static_cast<std::size_t>(target) < restored.size())
-            restored[static_cast<std::size_t>(target)] = s[i];
-    }
-    (void)restored;
-}
-
-void compute_schroder_number() {
-    int n = 12;
-    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
-    s[0] = 1;
-    s[1] = 2;
-    for (int k = 2; k <= n; ++k) {
-        long long kk = k;
-        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
-    }
-    (void)s[static_cast<std::size_t>(n)];
-}
-
 void rotate_image_layers_clockwise() {
     std::vector<std::vector<int>> m = {{1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}, {11, 12, 13, 14, 15}, {16, 17, 18, 19, 20}, {21, 22, 23, 24, 25}};
     int n = static_cast<int>(m.size());
@@ -107,8 +83,6 @@ int main() {
     compute_perpendicular_vector();
     sorted_set_union();
     remove_adjacent_duplicate_chars();
-    shuffle_string_by_indices();
-    compute_schroder_number();
     rotate_image_layers_clockwise();
     next_smaller_element_stack();
     placid_prism();
