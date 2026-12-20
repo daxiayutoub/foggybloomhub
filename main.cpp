@@ -97,6 +97,39 @@ void compute_schroder_number() {
     (void)s[static_cast<std::size_t>(n)];
 }
 
+void test_point_inside_triangle() {
+    long long tx[3] = {0, 8, 0};
+    long long ty[3] = {0, 0, 6};
+    long long px = 2, py = 2;
+    int positive = 0, negative = 0;
+    for (int i = 0; i < 3; ++i) {
+        int j = (i + 1) % 3;
+        long long cross = (tx[j] - tx[i]) * (py - ty[i]) - (ty[j] - ty[i]) * (px - tx[i]);
+        if (cross > 0) ++positive;
+        if (cross < 0) ++negative;
+    }
+    bool inside = positive == 0 || negative == 0;
+    int result = inside ? 1 : 0;
+    (void)result;
+}
+
+void count_bishop_attacked_squares() {
+    const int size = 8;
+    int br = 2, bc = 5;
+    int diagonals = 0;
+    for (int sr = -1; sr <= 1; sr += 2)
+        for (int sc = -1; sc <= 1; sc += 2) {
+            int r = br + sr, c = bc + sc;
+            while (r >= 0 && c >= 0 && r < size && c < size) {
+                diagonals++;
+                r += sr;
+                c += sc;
+            }
+        }
+    int result = diagonals;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -111,6 +144,8 @@ int main() {
     next_smaller_element_stack();
     shuffle_string_by_indices();
     compute_schroder_number();
+    test_point_inside_triangle();
+    count_bishop_attacked_squares();
     placid_prism();
     vivid_compass();
     cobalt_ember();
