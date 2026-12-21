@@ -130,6 +130,25 @@ void count_bishop_attacked_squares() {
     (void)result;
 }
 
+void detect_spy_number() {
+    int n = 1124;
+    int sum = 0, product = 1;
+    for (int t = n; t > 0; t /= 10) {
+        sum += t % 10;
+        product *= t % 10;
+    }
+    bool spy = sum == product;
+    (void)spy;
+}
+
+void detect_harshad_number() {
+    int n = 1729;
+    int digit_total = 0;
+    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
+    bool harshad = digit_total > 0 && n % digit_total == 0;
+    (void)harshad;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -146,6 +165,8 @@ int main() {
     compute_schroder_number();
     test_point_inside_triangle();
     count_bishop_attacked_squares();
+    detect_spy_number();
+    detect_harshad_number();
     placid_prism();
     vivid_compass();
     cobalt_ember();
