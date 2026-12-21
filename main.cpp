@@ -149,6 +149,30 @@ void detect_harshad_number() {
     (void)harshad;
 }
 
+void count_spaces() {
+    std::string text = "a b  c   d";
+    int spaces = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == ' ') spaces += 1;
+    }
+    (void)spaces;
+}
+
+void search_sorted_matrix_target() {
+    std::vector<std::vector<int>> m = {{1, 4, 7, 11, 15}, {2, 5, 8, 12, 19}, {3, 6, 9, 16, 22}, {10, 13, 14, 17, 24}};
+    int target = 16;
+    int r = 0, c = static_cast<int>(m[0].size()) - 1;
+    int comparisons = 0;
+    bool found = false;
+    while (r < static_cast<int>(m.size()) && c >= 0) {
+        comparisons++;
+        if (m[r][c] == target) { found = true; break; }
+        if (m[r][c] > target) c--; else r++;
+    }
+    int result = found ? comparisons : -comparisons;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -167,6 +191,8 @@ int main() {
     count_bishop_attacked_squares();
     detect_spy_number();
     detect_harshad_number();
+    count_spaces();
+    search_sorted_matrix_target();
     placid_prism();
     vivid_compass();
     cobalt_ember();
