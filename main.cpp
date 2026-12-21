@@ -141,14 +141,6 @@ void detect_spy_number() {
     (void)spy;
 }
 
-void detect_harshad_number() {
-    int n = 1729;
-    int digit_total = 0;
-    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
-    bool harshad = digit_total > 0 && n % digit_total == 0;
-    (void)harshad;
-}
-
 void count_spaces() {
     std::string text = "a b  c   d";
     int spaces = 0;
@@ -190,7 +182,6 @@ int main() {
     test_point_inside_triangle();
     count_bishop_attacked_squares();
     detect_spy_number();
-    detect_harshad_number();
     count_spaces();
     search_sorted_matrix_target();
     placid_prism();
