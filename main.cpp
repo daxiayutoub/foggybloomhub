@@ -188,6 +188,38 @@ void symmetric_difference_sets() {
     (void)xor_all;
 }
 
+void select_max_non_overlapping_intervals() {
+    std::vector<std::pair<int, int>> intervals = {{1, 4}, {3, 5}, {0, 6}, {5, 7}, {3, 9}, {5, 9}, {6, 10}, {8, 11}, {8, 12}, {2, 14}, {12, 16}};
+    for (std::size_t i = 0; i < intervals.size(); ++i)
+        for (std::size_t j = i + 1; j < intervals.size(); ++j)
+            if (intervals[j].second < intervals[i].second) std::swap(intervals[i], intervals[j]);
+    int chosen = 0;
+    int last_end = -1000;
+    for (auto [start, end] : intervals) {
+        if (start >= last_end) { chosen++; last_end = end; }
+    }
+    int result = chosen;
+    (void)result;
+}
+
+void compute_sjf_waiting_order() {
+    std::vector<int> burst = {6, 8, 7, 3};
+    std::vector<bool> done(burst.size(), false);
+    int now = 0;
+    int waiting_sum = 0;
+    for (std::size_t completed = 0; completed < burst.size(); ++completed) {
+        int pick = -1;
+        for (std::size_t i = 0; i < burst.size(); ++i) {
+            if (!done[i] && (pick < 0 || burst[i] < burst[pick])) pick = static_cast<int>(i);
+        }
+        waiting_sum += now;
+        now += burst[pick];
+        done[pick] = true;
+    }
+    int result = waiting_sum;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -209,6 +241,8 @@ int main() {
     search_sorted_matrix_target();
     detect_harshad_number();
     symmetric_difference_sets();
+    select_max_non_overlapping_intervals();
+    compute_sjf_waiting_order();
     placid_prism();
     vivid_compass();
     cobalt_ember();
