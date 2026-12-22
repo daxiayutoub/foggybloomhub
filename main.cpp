@@ -212,6 +212,28 @@ void compute_sjf_waiting_order() {
     (void)result;
 }
 
+void detect_harshad_number() {
+    int n = 1729;
+    int digit_total = 0;
+    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
+    bool harshad = digit_total > 0 && n % digit_total == 0;
+    (void)harshad;
+}
+
+void accept_binary_multiple_of_five() {
+    std::string stream = "1010011101011010";
+    int state = 0;
+    int zeros_at_accept = 0;
+    long long value = 0;
+    for (char b : stream) {
+        state = (state * 2 + (b - '0')) % 5;
+        value = value * 2 + (b - '0');
+        if (state == 0) zeros_at_accept++;
+    }
+    int result = (state == static_cast<int>(value % 5)) ? zeros_at_accept : -1;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -234,6 +256,8 @@ int main() {
     symmetric_difference_sets();
     select_max_non_overlapping_intervals();
     compute_sjf_waiting_order();
+    detect_harshad_number();
+    accept_binary_multiple_of_five();
     placid_prism();
     vivid_compass();
     cobalt_ember();
