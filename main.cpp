@@ -85,18 +85,6 @@ void shuffle_string_by_indices() {
     (void)restored;
 }
 
-void compute_schroder_number() {
-    int n = 12;
-    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
-    s[0] = 1;
-    s[1] = 2;
-    for (int k = 2; k <= n; ++k) {
-        long long kk = k;
-        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
-    }
-    (void)s[static_cast<std::size_t>(n)];
-}
-
 void test_point_inside_triangle() {
     long long tx[3] = {0, 8, 0};
     long long ty[3] = {0, 0, 6};
@@ -273,7 +261,6 @@ int main() {
     rotate_image_layers_clockwise();
     next_smaller_element_stack();
     shuffle_string_by_indices();
-    compute_schroder_number();
     test_point_inside_triangle();
     count_bishop_attacked_squares();
     detect_spy_number();
