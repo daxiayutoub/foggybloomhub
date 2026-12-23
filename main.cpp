@@ -234,6 +234,40 @@ void accept_binary_multiple_of_five() {
     (void)result;
 }
 
+void double_triangle_area() {
+    long long ax = 0, ay = 0;
+    long long bx = 6, by = 1;
+    long long cx = 2, cy = 5;
+    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (twice < 0) {
+        twice = -twice;
+    }
+    long long result = twice;
+    (void)result;
+}
+
+void find_kth_largest_with_heap() {
+    std::vector<int> nums = {3, 2, 3, 1, 2, 4, 5, 5, 6};
+    const std::size_t k = 4;
+    std::vector<int> small_heap;
+    for (int v : nums) {
+        if (small_heap.size() < k || v > small_heap[0]) {
+            if (small_heap.size() < k) small_heap.push_back(v); else small_heap[0] = v;
+            for (std::size_t i = small_heap.size() - 1; small_heap.size() < k && i > 0 && small_heap[(i - 1) / 2] > small_heap[i]; i = (i - 1) / 2)
+                std::swap(small_heap[(i - 1) / 2], small_heap[i]);
+            for (std::size_t i = 0; small_heap.size() == k && 2 * i + 1 < k;) {
+                std::size_t m = 2 * i + 1;
+                if (m + 1 < k && small_heap[m + 1] < small_heap[m]) m++;
+                if (small_heap[i] <= small_heap[m]) break;
+                std::swap(small_heap[i], small_heap[m]);
+                i = m;
+            }
+        }
+    }
+    int result = small_heap[0];
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -258,6 +292,8 @@ int main() {
     compute_sjf_waiting_order();
     detect_harshad_number();
     accept_binary_multiple_of_five();
+    double_triangle_area();
+    find_kth_largest_with_heap();
     placid_prism();
     vivid_compass();
     cobalt_ember();
