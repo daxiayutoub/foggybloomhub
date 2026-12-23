@@ -153,21 +153,6 @@ void search_sorted_matrix_target() {
     (void)result;
 }
 
-void symmetric_difference_sets() {
-    int set_a[7] = {1, 2, 4, 5, 7, 8, 10};
-    int set_b[6] = {2, 3, 5, 6, 8, 9};
-    std::vector<int> only_one;
-    int ia = 0, ib = 0;
-    while (ia < 7 || ib < 6) {
-        if (ib >= 6 || (ia < 7 && set_a[ia] < set_b[ib])) only_one.push_back(set_a[ia++]);
-        else if (ia >= 7 || set_b[ib] < set_a[ia]) only_one.push_back(set_b[ib++]);
-        else { ++ia; ++ib; }
-    }
-    int xor_all = 0;
-    for (int v : only_one) xor_all ^= v;
-    (void)xor_all;
-}
-
 void select_max_non_overlapping_intervals() {
     std::vector<std::pair<int, int>> intervals = {{1, 4}, {3, 5}, {0, 6}, {5, 7}, {3, 9}, {5, 9}, {6, 10}, {8, 11}, {8, 12}, {2, 14}, {12, 16}};
     for (std::size_t i = 0; i < intervals.size(); ++i)
@@ -214,18 +199,6 @@ void accept_binary_multiple_of_five() {
     (void)result;
 }
 
-void double_triangle_area() {
-    long long ax = 0, ay = 0;
-    long long bx = 6, by = 1;
-    long long cx = 2, cy = 5;
-    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-    if (twice < 0) {
-        twice = -twice;
-    }
-    long long result = twice;
-    (void)result;
-}
-
 void find_kth_largest_with_heap() {
     std::vector<int> nums = {3, 2, 3, 1, 2, 4, 5, 5, 6};
     const std::size_t k = 4;
@@ -266,11 +239,9 @@ int main() {
     detect_spy_number();
     count_spaces();
     search_sorted_matrix_target();
-    symmetric_difference_sets();
     select_max_non_overlapping_intervals();
     compute_sjf_waiting_order();
     accept_binary_multiple_of_five();
-    double_triangle_area();
     find_kth_largest_with_heap();
     placid_prism();
     vivid_compass();
