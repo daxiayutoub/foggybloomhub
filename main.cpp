@@ -212,14 +212,6 @@ void compute_sjf_waiting_order() {
     (void)result;
 }
 
-void detect_harshad_number() {
-    int n = 1729;
-    int digit_total = 0;
-    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
-    bool harshad = digit_total > 0 && n % digit_total == 0;
-    (void)harshad;
-}
-
 void accept_binary_multiple_of_five() {
     std::string stream = "1010011101011010";
     int state = 0;
@@ -290,7 +282,6 @@ int main() {
     symmetric_difference_sets();
     select_max_non_overlapping_intervals();
     compute_sjf_waiting_order();
-    detect_harshad_number();
     accept_binary_multiple_of_five();
     double_triangle_area();
     find_kth_largest_with_heap();
