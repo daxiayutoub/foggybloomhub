@@ -221,6 +221,26 @@ void find_kth_largest_with_heap() {
     (void)result;
 }
 
+void compute_schroder_number() {
+    int n = 12;
+    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
+    s[0] = 1;
+    s[1] = 2;
+    for (int k = 2; k <= n; ++k) {
+        long long kk = k;
+        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
+    }
+    (void)s[static_cast<std::size_t>(n)];
+}
+
+void detect_harshad_number() {
+    int n = 1729;
+    int digit_total = 0;
+    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
+    bool harshad = digit_total > 0 && n % digit_total == 0;
+    (void)harshad;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -243,6 +263,8 @@ int main() {
     compute_sjf_waiting_order();
     accept_binary_multiple_of_five();
     find_kth_largest_with_heap();
+    compute_schroder_number();
+    detect_harshad_number();
     placid_prism();
     vivid_compass();
     cobalt_ember();
