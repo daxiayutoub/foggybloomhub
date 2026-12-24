@@ -241,6 +241,33 @@ void detect_harshad_number() {
     (void)harshad;
 }
 
+void symmetric_difference_sets() {
+    int set_a[7] = {1, 2, 4, 5, 7, 8, 10};
+    int set_b[6] = {2, 3, 5, 6, 8, 9};
+    std::vector<int> only_one;
+    int ia = 0, ib = 0;
+    while (ia < 7 || ib < 6) {
+        if (ib >= 6 || (ia < 7 && set_a[ia] < set_b[ib])) only_one.push_back(set_a[ia++]);
+        else if (ia >= 7 || set_b[ib] < set_a[ia]) only_one.push_back(set_b[ib++]);
+        else { ++ia; ++ib; }
+    }
+    int xor_all = 0;
+    for (int v : only_one) xor_all ^= v;
+    (void)xor_all;
+}
+
+void double_triangle_area() {
+    long long ax = 0, ay = 0;
+    long long bx = 6, by = 1;
+    long long cx = 2, cy = 5;
+    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (twice < 0) {
+        twice = -twice;
+    }
+    long long result = twice;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -265,6 +292,8 @@ int main() {
     find_kth_largest_with_heap();
     compute_schroder_number();
     detect_harshad_number();
+    symmetric_difference_sets();
+    double_triangle_area();
     placid_prism();
     vivid_compass();
     cobalt_ember();
