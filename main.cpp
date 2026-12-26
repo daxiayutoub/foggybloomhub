@@ -268,6 +268,33 @@ void double_triangle_area() {
     (void)result;
 }
 
+void detect_disarium_number() {
+    int n = 135;
+    std::vector<int> digits;
+    for (int t = n; t > 0; t /= 10) digits.push_back(t % 10);
+    long long sum = 0;
+    for (std::size_t i = 0; i < digits.size(); ++i) {
+        int position = static_cast<int>(digits.size() - i);
+        long long pw = 1;
+        for (int k = 0; k < position; ++k) pw *= digits[i];
+        sum += pw;
+    }
+    bool disarium = sum == n;
+    (void)disarium;
+}
+
+void measure_elias_gamma_length() {
+    unsigned int values[5] = {1u, 2u, 5u, 16u, 100u};
+    int total_bits = 0;
+    for (int i = 0; i < 5; ++i) {
+        int floor_log = 0;
+        for (unsigned int v = values[i]; v > 1u; v >>= 1) ++floor_log;
+        total_bits += 2 * floor_log + 1;
+    }
+    int result = total_bits;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -294,6 +321,8 @@ int main() {
     detect_harshad_number();
     symmetric_difference_sets();
     double_triangle_area();
+    detect_disarium_number();
+    measure_elias_gamma_length();
     placid_prism();
     vivid_compass();
     cobalt_ember();
