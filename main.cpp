@@ -233,14 +233,6 @@ void compute_schroder_number() {
     (void)s[static_cast<std::size_t>(n)];
 }
 
-void detect_harshad_number() {
-    int n = 1729;
-    int digit_total = 0;
-    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
-    bool harshad = digit_total > 0 && n % digit_total == 0;
-    (void)harshad;
-}
-
 void symmetric_difference_sets() {
     int set_a[7] = {1, 2, 4, 5, 7, 8, 10};
     int set_b[6] = {2, 3, 5, 6, 8, 9};
@@ -318,7 +310,6 @@ int main() {
     accept_binary_multiple_of_five();
     find_kth_largest_with_heap();
     compute_schroder_number();
-    detect_harshad_number();
     symmetric_difference_sets();
     double_triangle_area();
     detect_disarium_number();
