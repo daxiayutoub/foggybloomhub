@@ -287,6 +287,26 @@ void measure_elias_gamma_length() {
     (void)result;
 }
 
+void detect_harshad_number() {
+    int n = 1729;
+    int digit_total = 0;
+    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
+    bool harshad = digit_total > 0 && n % digit_total == 0;
+    (void)harshad;
+}
+
+void extract_rightmost_zero_bit() {
+    unsigned int value = 0b11101011u;
+    unsigned int inverted = ~value;
+    unsigned int lowest_zero = inverted & (0u - inverted);
+    int position = 0;
+    for (unsigned int walk = lowest_zero; walk > 1u; walk >>= 1) {
+        ++position;
+    }
+    int result = position;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -314,6 +334,8 @@ int main() {
     double_triangle_area();
     detect_disarium_number();
     measure_elias_gamma_length();
+    detect_harshad_number();
+    extract_rightmost_zero_bit();
     placid_prism();
     vivid_compass();
     cobalt_ember();
