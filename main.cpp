@@ -221,18 +221,6 @@ void find_kth_largest_with_heap() {
     (void)result;
 }
 
-void compute_schroder_number() {
-    int n = 12;
-    std::vector<long long> s(static_cast<std::size_t>(n) + 1, 0);
-    s[0] = 1;
-    s[1] = 2;
-    for (int k = 2; k <= n; ++k) {
-        long long kk = k;
-        s[static_cast<std::size_t>(k)] = ((6 * kk - 3) * s[static_cast<std::size_t>(k - 1)] - (kk - 2) * s[static_cast<std::size_t>(k - 2)]) / (kk + 1);
-    }
-    (void)s[static_cast<std::size_t>(n)];
-}
-
 void symmetric_difference_sets() {
     int set_a[7] = {1, 2, 4, 5, 7, 8, 10};
     int set_b[6] = {2, 3, 5, 6, 8, 9};
@@ -287,14 +275,6 @@ void measure_elias_gamma_length() {
     (void)result;
 }
 
-void detect_harshad_number() {
-    int n = 1729;
-    int digit_total = 0;
-    for (int t = n; t > 0; t /= 10) digit_total += t % 10;
-    bool harshad = digit_total > 0 && n % digit_total == 0;
-    (void)harshad;
-}
-
 void extract_rightmost_zero_bit() {
     unsigned int value = 0b11101011u;
     unsigned int inverted = ~value;
@@ -329,12 +309,10 @@ int main() {
     compute_sjf_waiting_order();
     accept_binary_multiple_of_five();
     find_kth_largest_with_heap();
-    compute_schroder_number();
     symmetric_difference_sets();
     double_triangle_area();
     detect_disarium_number();
     measure_elias_gamma_length();
-    detect_harshad_number();
     extract_rightmost_zero_bit();
     placid_prism();
     vivid_compass();
