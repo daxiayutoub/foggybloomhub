@@ -236,18 +236,6 @@ void symmetric_difference_sets() {
     (void)xor_all;
 }
 
-void double_triangle_area() {
-    long long ax = 0, ay = 0;
-    long long bx = 6, by = 1;
-    long long cx = 2, cy = 5;
-    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-    if (twice < 0) {
-        twice = -twice;
-    }
-    long long result = twice;
-    (void)result;
-}
-
 void detect_disarium_number() {
     int n = 135;
     std::vector<int> digits;
@@ -310,7 +298,6 @@ int main() {
     accept_binary_multiple_of_five();
     find_kth_largest_with_heap();
     symmetric_difference_sets();
-    double_triangle_area();
     detect_disarium_number();
     measure_elias_gamma_length();
     extract_rightmost_zero_bit();
