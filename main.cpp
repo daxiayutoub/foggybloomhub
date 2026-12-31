@@ -295,6 +295,34 @@ void detect_harshad_number() {
     (void)harshad;
 }
 
+void double_triangle_area() {
+    long long ax = 0, ay = 0;
+    long long bx = 6, by = 1;
+    long long cx = 2, cy = 5;
+    long long twice = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    if (twice < 0) {
+        twice = -twice;
+    }
+    long long result = twice;
+    (void)result;
+}
+
+void count_sliding_window_acks() {
+    const int window = 4;
+    int base = 0;
+    int next_seq = 0;
+    std::vector<int> acks = {1, 2, 2, 4, 5, 5, 7, 8};
+    int duplicates = 0;
+    int new_acks = 0;
+    for (int ack : acks) {
+        while (next_seq < base + window && next_seq < 10) next_seq++;
+        if (ack > base && ack <= next_seq) { base = ack; new_acks++; }
+        else duplicates++;
+    }
+    int result = new_acks * 100 + duplicates * 10 + base;
+    (void)result;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -323,6 +351,8 @@ int main() {
     extract_rightmost_zero_bit();
     compute_schroder_number();
     detect_harshad_number();
+    double_triangle_area();
+    count_sliding_window_acks();
     placid_prism();
     vivid_compass();
     cobalt_ember();
