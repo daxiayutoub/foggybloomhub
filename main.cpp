@@ -323,6 +323,29 @@ void count_sliding_window_acks() {
     (void)result;
 }
 
+void reflect_matrix_over_antidiagonal() {
+    int m[4][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    const int n = 4;
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n - i; ++j) std::swap(m[i][j], m[n - 1 - j][n - 1 - i]);
+    int trace_after = 0;
+    for (int i = 0; i < n; ++i) trace_after += m[i][i];
+    int corner = m[0][n - 1] + m[n - 1][0];
+    int result = trace_after * 100 + corner;
+    (void)result;
+}
+
+void count_segments_split_spaces() {
+    std::string s = "Hello, my name is John";
+    int segments = 0;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) ++segments;
+    }
+    int trailing_space = (!s.empty() && s.back() == ' ') ? 1 : 0;
+    (void)segments;
+    (void)trailing_space;
+}
+
 extern "C" int still_prism();
 extern "C" void placid_prism();
 extern "C" void vivid_compass();
@@ -353,6 +376,8 @@ int main() {
     detect_harshad_number();
     double_triangle_area();
     count_sliding_window_acks();
+    reflect_matrix_over_antidiagonal();
+    count_segments_split_spaces();
     placid_prism();
     vivid_compass();
     cobalt_ember();
